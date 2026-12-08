@@ -1,0 +1,11 @@
+{
+  "name": "servicepulse",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix backend ci && npm --prefix frontend ci && npm --prefix backend run prisma:generate",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test -- --runInBand",
+    "start": "docker compose up --build",
+    "stop": "docker compose down"
+  }
+}

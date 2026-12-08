@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ServiceUsage {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @db.Date
+  service   String
+  region    String
+  requests  Int
+  errors    Int
+  p95Ms     Int?
+  costUsd   Decimal? @db.Decimal(12, 2)
+  @@unique([date, service, region])
+  @@index([service, date])
+}
+
+model QuarantinedRecord {
+  id       Int      @id @default(autoincrement())
+  reason   String
+  raw      Json
+  createdAt DateTime @default(now())
+}
